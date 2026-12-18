@@ -15,6 +15,17 @@ function App() {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
+  function handleClear() {
+    if (loading) return;
+    setMessages([
+      { role: "assistant", content: "Hi! Ask me anything about Kunal." },
+    ]);
+  }
+
+  function handleCopy(text) {
+    navigator.clipboard.writeText(text);
+  }
+
   async function handleSend() {
     const text = input.trim();
     if (!text || loading) return;
@@ -84,6 +95,7 @@ function App() {
           >
             Job Match
           </button>
+          <button onClick={handleClear}>Clear</button>
         </div>
       </header>
 
@@ -93,6 +105,14 @@ function App() {
             {messages.map((m, i) => (
               <div key={i} className={`bubble ${m.role}`}>
                 {m.content}
+                {m.role === "assistant" && m.content && i > 0 && (
+                  <button
+                    className="copy-btn"
+                    onClick={() => handleCopy(m.content)}
+                  >
+                    Copy
+                  </button>
+                )}
               </div>
             ))}
             <div ref={bottomRef} />

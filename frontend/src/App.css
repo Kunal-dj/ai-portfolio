@@ -157,3 +157,15 @@
 .error {
   color: #b91c1c;
 }
+
+.copy-btn {
+  display: block;
+  margin-top: 8px;
+  padding: 2px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+  color: #555;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
