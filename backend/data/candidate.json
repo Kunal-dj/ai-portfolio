@@ -1,0 +1,113 @@
+{
+    "name": "Kunal Dadarao Jiwtode",
+    "headline": "Aspiring Software Developer seeking entry-level opportunities in software development, AI, or related fields.",
+    "location": "Nagpur, Maharashtra, India",
+    "summary": "B.Tech CSE graduate (2026) with a Java/Spring Boot background and hands-on Salesforce experience. Salesforce Certified Platform Developer I and Trailhead Ranger (150 badges, 10 superbadges). Looking for an entry-level software developer role where I can build reliable, real-world solutions.",
+    "education": [
+        {
+            "degree": "B.Tech in Computer Science Engineering",
+            "institution": "LNCT University, Bhopal",
+            "start_year": 2022,
+            "end_year": 2026,
+            "cgpa": "7.92/10"
+        }
+    ],
+    "skills": {
+        "languages": [
+            "Java",
+            "SQL",
+            "Python"
+        ],
+        "frameworks": [
+            "Spring Boot",
+            "Spring MVC",
+            "Spring Security"
+        ],
+        "databases": [
+            "MySQL"
+        ],
+        "platforms": [
+            "Salesforce"
+        ],
+        "tools": [
+            "Git",
+            "Postman",
+            "VS Code"
+        ]
+    },
+    "projects": [
+        {
+            "name": "Smart Contact Manager",
+            "description": "Full-stack contact management web app with OAuth2 social login, deployed on AWS EC2 instance.",
+            "tech_stack": [
+                "Java",
+                "Spring Boot",
+                "Spring Security",
+                "MySQL",
+                "Thymeleaf",
+                "Tailwind CSS",
+                "AWS EC2 instance"
+            ],
+            "highlights": [
+                "OAuth2 login (Google & GitHub) with Spring Security",
+                "Cloudinary image storage, Twilio SMS, Gmail SMTP alerts",
+                "CRUD with search; live on AWS EC2 instance"
+            ]
+        },
+        {
+            "name": "AgriEdge Orion: Salesforce Order Management System",
+            "description": "Custom Salesforce app to manage orders, inventory, and shipments.",
+            "tech_stack": [
+                "Salesforce",
+                "Lightning App Builder",
+                "Custom Objects"
+            ],
+            "highlights": [
+                "Roles, profiles, field-level security, validation rules",
+                "Custom Lightning App with tabs and page layouts",
+                "Reports and dashboards for orders, inventory, shipments"
+            ]
+        },
+        {
+            "name": "devPilot",
+            "description": "Full-stack AI developer tool: sign in with GitHub, index your repositories as vector embeddings, and chat with an AI about the codebase.",
+            "tech_stack": [
+                "Spring Boot",
+                "Spring AI ",
+                "pgvector",
+                "PostgreSQL",
+                "GitHub OAuth2",
+                "OpenRouter",
+                "Docker"
+            ],
+            "highlights": [
+                "GitHub OAuth2 login and repository indexing with vector embeddings (BGE-large, 1024 dimensions) in pgvector",
+                "AI chat over the indexed codebase via OpenRouter, using Spring AI",
+                "Dockerized application for easy deployment"
+            ]
+        }
+    ],
+    "experience": [
+        {
+            "role": "Salesforce Developer Intern",
+            "company": "SmartBridge (Salesforce Partner, with AICTE)",
+            "start": "May 2025",
+            "end": "July 2025",
+            "highlights": [
+                "8-week virtual internship on Salesforce development and administration",
+                "Built custom objects, relationships, and security settings",
+                "Applied the skills in the AgriEdge Orion project"
+            ]
+        }
+    ],
+    "certifications": [
+        "Salesforce Certified Platform Developer I",
+        "Java (Basic) – HackerRank",
+        "Programming in Java – Infosys Springboard"
+    ],
+    "links": {
+        "linkedin": "https://www.linkedin.com/in/kunal-jiwtode-4b260325b",
+        "trailblazer": "https://www.salesforce.com/trailblazer/kunaljiwtode",
+        "email": "kunaljiwtode36@gmail.com"
+    }
+}
