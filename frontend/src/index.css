@@ -1,6 +1,27 @@
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --border: #dddddd;
+  --bubble-assistant: #f1f1f1;
+  --bubble-assistant-text: #111111;
+  --btn-bg: #ffffff;
+  --muted: #555555;
+  --accent: #2563eb;
+}
+
+[data-theme="dark"] {
+  --bg: #121212;
+  --text: #eeeeee;
+  --border: #333333;
+  --bubble-assistant: #262626;
+  --bubble-assistant-text: #eeeeee;
+  --btn-bg: #1e1e1e;
+  --muted: #aaaaaa;
+}
+
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
-  background: white;
-  color: #111;
+  background: var(--bg);
+  color: var(--text);
 }

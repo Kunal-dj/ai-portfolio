@@ -10,10 +10,18 @@ function App() {
   const [loading, setLoading] = useState(false);
   const bottomRef = useRef(null);
   const [tab, setTab] = useState("chat");
+  const [dark, setDark] = useState(
+    () => localStorage.getItem("theme") === "dark"
+  );
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  }, [dark]);
 
   function handleClear() {
     if (loading) return;
@@ -96,6 +104,9 @@ function App() {
             Job Match
           </button>
           <button onClick={handleClear}>Clear</button>
+          <button onClick={() => setDark(!dark)}>
+            {dark ? "Light" : "Dark"}
+          </button>
         </div>
       </header>
 
