@@ -1,7 +1,14 @@
 import { useState, useRef, useEffect } from "react";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import "./App.css";
 import JobMatch from "./JobMatch";
+
+const SUGGESTIONS = [
+  "Tell me about his projects",
+  "What are his key skills?",
+  "Does he have work experience?",
+];
 
 function App() {
   const [messages, setMessages] = useState([
@@ -35,8 +42,8 @@ function App() {
     navigator.clipboard.writeText(text);
   }
 
-  async function handleSend() {
-    const text = input.trim();
+  async function handleSend(question) {
+    const text = (typeof question === "string" ? question : input).trim();
     if (!text || loading) return;
 
     const userMessage = { role: "user", content: text };
@@ -105,7 +112,9 @@ function App() {
             Job Match
           </button>
           {tab === "chat" && <button onClick={handleClear}>Clear</button>}
-          <button onClick={() => setDark(!dark)}>{dark ? "Light" : "Dark"}</button>
+          <button onClick={() => setDark(!dark)}>
+            {dark ? "Light" : "Dark"}
+          </button>
         </div>
       </header>
 
@@ -122,6 +131,7 @@ function App() {
                   </span>
                 ) : m.role === "assistant" ? (
                   <ReactMarkdown
+                    remarkPlugins={[remarkGfm]}
                     components={{
                       a: ({ node, ...props }) => (
                         <a {...props} target="_blank" rel="noreferrer" />
@@ -133,8 +143,32 @@ function App() {
                 ) : (
                   m.content
                 )}
+
+                {m.role === "assistant" && m.content && i > 0 && (
+                  <button
+                    className="copy-btn"
+                    onClick={() => handleCopy(m.content)}
+                  >
+                    Copy
+                  </button>
+                )}
               </div>
             ))}
+
+            {messages.length === 1 && (
+              <div className="suggestions">
+                {SUGGESTIONS.map((q) => (
+                  <button
+                    key={q}
+                    onClick={() => handleSend(q)}
+                    disabled={loading}
+                  >
+                    {q}
+                  </button>
+                ))}
+              </div>
+            )}
+
             <div ref={bottomRef} />
           </div>
 
@@ -148,7 +182,7 @@ function App() {
               placeholder="Ask about Kunal..."
               disabled={loading}
             />
-            <button onClick={handleSend} disabled={loading}>
+            <button onClick={() => handleSend()} disabled={loading}>
               {loading ? "..." : "Send"}
             </button>
           </div>
