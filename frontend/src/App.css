@@ -242,3 +242,31 @@
   0%, 80%, 100% { opacity: 0.3; }
   40% { opacity: 1; }
 }
+
+
+.bubble.assistant {
+  white-space: normal;
+}
+
+.bubble.assistant p {
+  margin: 0 0 10px;
+}
+
+.bubble.assistant p:last-child {
+  margin-bottom: 0;
+}
+
+.bubble.assistant ul,
+.bubble.assistant ol {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+
+.bubble.assistant li {
+  margin-bottom: 6px;
+}
+
+.bubble.assistant a {
+  color: var(--accent);
+  word-break: break-all;
+}

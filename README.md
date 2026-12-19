@@ -13,6 +13,7 @@ Instead of a resume, recruiters can chat with an AI that answers questions about
 - Conversation memory (follow-up questions work)
 - Job Description matching: fit score, strengths, missing skills, recommendation
 - Honest by design: if something isn't in my profile, the AI says it doesn't know
+- Dark mode, clear chat, copy response, and a mobile-friendly layout
 
 ## Tech Stack
 
@@ -27,10 +28,10 @@ Instead of a resume, recruiters can chat with an AI that answers questions about
 3. The frontend sends the full conversation to `/chat`, and the reply streams back.
 4. `/match` asks the model for structured JSON, validated with Pydantic.
 
-## Screenshots
+<!-- ## Screenshots
 
 ![Chat](screenshots/chat.png)
-![Job Match](screenshots/match.png)
+![Job Match](screenshots/match.png) -->
 
 ## Run Locally
 

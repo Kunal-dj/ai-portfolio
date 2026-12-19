@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import ReactMarkdown from "react-markdown";
 import "./App.css";
 import JobMatch from "./JobMatch";
 
@@ -119,14 +120,18 @@ function App() {
                     <span></span>
                     <span></span>
                   </span>
+                ) : m.role === "assistant" ? (
+                  <ReactMarkdown
+                    components={{
+                      a: ({ node, ...props }) => (
+                        <a {...props} target="_blank" rel="noreferrer" />
+                      ),
+                    }}
+                  >
+                    {m.content}
+                  </ReactMarkdown>
                 ) : (
                   m.content
-                )}
-
-                {m.role === "assistant" && m.content && i > 0 && (
-                  <button className="copy-btn" onClick={() => handleCopy(m.content)}>
-                    Copy
-                  </button>
                 )}
               </div>
             ))}
