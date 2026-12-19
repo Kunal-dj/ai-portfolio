@@ -103,10 +103,8 @@ function App() {
           >
             Job Match
           </button>
-          <button onClick={handleClear}>Clear</button>
-          <button onClick={() => setDark(!dark)}>
-            {dark ? "Light" : "Dark"}
-          </button>
+          {tab === "chat" && <button onClick={handleClear}>Clear</button>}
+          <button onClick={() => setDark(!dark)}>{dark ? "Light" : "Dark"}</button>
         </div>
       </header>
 
@@ -115,12 +113,18 @@ function App() {
           <div className="chat">
             {messages.map((m, i) => (
               <div key={i} className={`bubble ${m.role}`}>
-                {m.content}
+                {m.role === "assistant" && !m.content && loading ? (
+                  <span className="typing">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </span>
+                ) : (
+                  m.content
+                )}
+
                 {m.role === "assistant" && m.content && i > 0 && (
-                  <button
-                    className="copy-btn"
-                    onClick={() => handleCopy(m.content)}
-                  >
+                  <button className="copy-btn" onClick={() => handleCopy(m.content)}>
                     Copy
                   </button>
                 )}
